@@ -44,7 +44,7 @@ export function Nav() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
         <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-6 md:px-10">
-          <Link href="/#top" className="font-demeure text-lg font-light tracking-[0.4em] text-plaster">
+          <Link href="/#top" className="whitespace-nowrap font-demeure text-lg font-light tracking-[0.4em] text-plaster">
             {BRAND.mark}
           </Link>
           <div className="hidden items-center gap-8 md:flex">
@@ -52,7 +52,7 @@ export function Nav() {
               <Link
                 key={id}
                 href={`/#${id}`}
-                className="text-[11px] uppercase tracking-[0.3em] text-plaster/80 transition-colors hover:text-plaster"
+                className="whitespace-nowrap text-[11px] uppercase tracking-[0.3em] text-plaster/80 transition-colors hover:text-plaster"
               >
                 {label}
               </Link>
@@ -61,7 +61,7 @@ export function Nav() {
           <div className="flex items-center gap-5">
             <Link
               href="/inquire"
-              className="hidden text-[11px] uppercase tracking-[0.3em] text-plaster underline-offset-4 hover:underline sm:inline-block"
+              className="hidden whitespace-nowrap text-[11px] uppercase tracking-[0.3em] text-plaster underline-offset-4 hover:underline sm:inline-block"
             >
               Start a project
             </Link>
@@ -499,11 +499,10 @@ export function Materials() {
           >
             <div className="flex items-start justify-between gap-4 border-b border-plaster/12 pb-6">
               <div className="flex items-center gap-4">
-                <span
+                <Frame
+                  src={activeMaterial.img}
+                  tone={activeMaterial.tone}
                   className="h-12 w-12 shrink-0 border border-plaster/20"
-                  style={{
-                    background: `linear-gradient(150deg, ${activeMaterial.tone}, color-mix(in srgb, ${activeMaterial.tone} 55%, #14110d))`,
-                  }}
                 />
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.35em] text-clay-soft">{activeMaterial.note}</p>

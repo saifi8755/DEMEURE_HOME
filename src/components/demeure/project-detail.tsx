@@ -219,11 +219,10 @@ export function ProjectDetail({
                   }`}
                 >
                   <div>
-                    <div
-                      className="h-20 w-full border border-ink/10"
-                      style={{
-                        background: `linear-gradient(150deg, ${m.tone}, color-mix(in srgb, ${m.tone} 55%, #14110d))`,
-                      }}
+                    <Frame
+                      src={m.img}
+                      tone={m.tone}
+                      className="h-24 w-full border border-ink/10"
                     />
                     <h3 className="mt-4 font-demeure text-xl font-light">{m.name}</h3>
                     <p className="mt-1 text-[10px] uppercase tracking-[0.28em] text-stone">

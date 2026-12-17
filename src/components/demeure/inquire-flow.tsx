@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BRAND, MATERIALS, STATS, WORK, WORKFLOW } from "@/config";
+import { Frame } from "./frame";
 import { toggleSelectedMaterial, useSelectedMaterials } from "@/lib/brief-store";
 import type { StoredInquiry } from "@/app/api/inquiries/route";
 
@@ -417,11 +418,10 @@ export function InquireFlow({ initialReference = "" }: { initialReference?: stri
                             : "border-ink/12 bg-plaster/60 hover:border-clay/60"
                         }`}
                       >
-                        <div
-                          className="h-16 w-full border border-ink/10"
-                          style={{
-                            background: `linear-gradient(150deg, ${m.tone}, color-mix(in srgb, ${m.tone} 55%, #14110d))`,
-                          }}
+                        <Frame
+                          src={m.img}
+                          tone={m.tone}
+                          className="h-20 w-full border border-ink/10"
                         />
                         <p className="mt-3 font-demeure text-lg font-light text-ink">{m.name}</p>
                         <p className="mt-0.5 text-[10px] uppercase tracking-[0.25em] text-stone">{m.note}</p>
